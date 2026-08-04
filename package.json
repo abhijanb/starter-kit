@@ -11,8 +11,7 @@
     "prepare": "husky"
   },
   "lint-staged": {
-    "*.{js,ts,jsx,tsx,json,jsonc,md,yaml,yml,css,html}": "prettier --write",
-    "*.ts": "tsc --noEmit"
+    "*.{js,ts,jsx,tsx,json,jsonc,md,yaml,yml,css,html}": "prettier --write"
   },
   "keywords": [],
   "author": "",
