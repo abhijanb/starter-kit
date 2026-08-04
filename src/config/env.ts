@@ -15,4 +15,9 @@ export const env = {
   redisUrl: process.env.REDIS_URL ?? "redis://localhost:6379",
   // Max requests per rate-limit window
   rateLimitMax: Number(process.env.RATE_LIMIT_MAX ?? 100),
+  // Comma-separated list of allowed CORS origins ("*" allows all)
+  corsOrigins: (process.env.CORS_ORIGINS ?? "*")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean),
 };

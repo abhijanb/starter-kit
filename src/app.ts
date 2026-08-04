@@ -2,6 +2,7 @@
 import express from "express";
 import { pinoHttp } from "pino-http";
 import { logger } from "./lib/logger.js";
+import { corsMiddleware } from "./middleware/cors.js";
 import { response } from "./lib/response.js";
 import { errorHandler, notFoundHandler } from "./middleware/error-handler.js";
 import { apiLimiter } from "./middleware/rate-limit.js";
@@ -10,6 +11,9 @@ import { todoRouter } from "./modules/todo/todo.routes.js";
 import { z } from "zod";
 
 const app = express();
+
+// Enable CORS
+app.use(corsMiddleware);
 
 // Log incoming HTTP requests
 app.use(pinoHttp({ logger }));
