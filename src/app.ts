@@ -3,6 +3,7 @@ import express from "express";
 import { pinoHttp } from "pino-http";
 import { logger } from "./lib/logger.js";
 import { corsMiddleware } from "./middleware/cors.js";
+import { securityHeaders } from "./middleware/security-headers.js";
 import { response } from "./lib/response.js";
 import { errorHandler, notFoundHandler } from "./middleware/error-handler.js";
 import { apiLimiter } from "./middleware/rate-limit.js";
@@ -14,6 +15,9 @@ const app = express();
 
 // Enable CORS
 app.use(corsMiddleware);
+
+// Set secure HTTP headers
+app.use(securityHeaders);
 
 // Log incoming HTTP requests
 app.use(pinoHttp({ logger }));
