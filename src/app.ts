@@ -1,5 +1,6 @@
 // Application setup, exported for testing
 import express from "express";
+import compression from "compression";
 import { pinoHttp } from "pino-http";
 import { logger } from "./lib/logger.js";
 import { corsMiddleware } from "./middleware/cors.js";
@@ -15,6 +16,9 @@ const app = express();
 
 // Enable CORS
 app.use(corsMiddleware);
+
+// Compress HTTP responses
+app.use(compression());
 
 // Set secure HTTP headers
 app.use(securityHeaders);
