@@ -12,6 +12,22 @@ describe("GET /health", () => {
   });
 });
 
+describe("POST /echo", () => {
+  it("returns the echoed message", async () => {
+    const res = await request(app).post("/echo").send({ message: "hi" });
+
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ echoed: "hi" });
+  });
+
+  it("rejects an invalid body with 400", async () => {
+    const res = await request(app).post("/echo").send({ message: "" });
+
+    expect(res.status).toBe(400);
+    expect(res.body).toMatchObject({ error: "Invalid request body" });
+  });
+});
+
 describe("unknown routes", () => {
   it("returns a 404 for unmatched paths", async () => {
     const res = await request(app).get("/nope");

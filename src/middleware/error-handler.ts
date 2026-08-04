@@ -1,5 +1,5 @@
 // Centralized error handling middleware
-import createError, { isHttpError } from "http-errors";
+import createError, { isHttpError, type HttpError } from "http-errors";
 import { StatusCodes } from "http-status-codes";
 import type { NextFunction, Request, Response } from "express";
 import { logger } from "../logger.js";
@@ -19,7 +19,15 @@ export function errorHandler(
   _next: NextFunction,
 ): void {
   if (isHttpError(err)) {
-    res.status(err.status).json({ error: err.message });
+    const body: Record<string, unknown> = { error: err.message };
+
+    // Attach validation details (e.g. Zod issues) when present
+    const details = (err as HttpError & { errors?: unknown }).errors;
+    if (err.expose && details) {
+      body.details = details;
+    }
+
+    res.status(err.status).json(body);
     return;
   }
 
