@@ -5,6 +5,7 @@ import { logger } from "./lib/logger.js";
 import { response } from "./lib/response.js";
 import { errorHandler, notFoundHandler } from "./middleware/error-handler.js";
 import { validate } from "./middleware/validate.js";
+import { todoRouter } from "./modules/todo/todo.routes.js";
 import { z } from "zod";
 
 const app = express();
@@ -28,6 +29,9 @@ app.post(
     response.ok(res, { echoed: req.body.message });
   },
 );
+
+// Todo module routes
+app.use("/api/todos", todoRouter);
 
 // Catch-all for unknown routes
 app.use(notFoundHandler);
