@@ -4,9 +4,9 @@
   "semi": true,
   // Use double quotes for strings
   "singleQuote": false,
-  // Trailing commas wherever valid eg in objects, arrays, etc. 
-//  what does trailingComma do in prettierrc.jsonc? It adds a trailing comma after the last item in an object or array, which can make version control diffs cleaner and can also make it easier to add new items to the object or array in the future.
+  // Trailing commas wherever valid eg in objects, arrays, etc.
+  //  what does trailingComma do in prettierrc.jsonc? It adds a trailing comma after the last item in an object or array, which can make version control diffs cleaner and can also make it easier to add new items to the object or array in the future.
   "trailingComma": "all",
   // Maximum line length before wrapping
-  "printWidth": 100
+  "printWidth": 100,
 }
