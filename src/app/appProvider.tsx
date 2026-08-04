@@ -1,4 +1,5 @@
 import { Provider } from "react-redux";
+import { Toaster } from "sonner";
 import { store } from "./store";
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
@@ -6,6 +7,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         <div>
             <Provider store={store}>
                 {children}
+                <Toaster />
             </Provider>
         </div>
     );
