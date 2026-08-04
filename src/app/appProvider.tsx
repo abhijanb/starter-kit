@@ -1,0 +1,12 @@
+import { Provider } from "react-redux";
+import { store } from "./store";
+
+export function AppProvider({ children }: { children: React.ReactNode }) {
+    return (
+        <div>
+            <Provider store={store}>
+                {children}
+            </Provider>
+        </div>
+    );
+}
