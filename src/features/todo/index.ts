@@ -9,3 +9,4 @@ export { todoSchema, type TodoFormData } from "./todo.schema";
 export { todoRoutes } from "./todo.routes";
 export { useTodoItem, useTodoForm } from "./hooks";
 export type { Todo, CreateTodoInput, UpdateTodoInput } from "./todo.types";
+export type { PaginatedResponse, GetTodosParams } from "./todo.api";

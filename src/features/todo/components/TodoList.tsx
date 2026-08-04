@@ -1,11 +1,14 @@
+import { useState } from "react";
 import { useGetTodosQuery } from "../todo.api";
-import { useAppSelector } from "@/app/hooks";
 import { TodoItem } from "./TodoItem";
+import { Pagination } from "@/shared/components";
 import { Loader2 } from "lucide-react";
 
 export function TodoList() {
-  const filter = useAppSelector((s) => s.todo.filter);
-  const { data: todos, isLoading } = useGetTodosQuery();
+  const [page, setPage] = useState(1);
+  const pageSize = 10;
+
+  const { data, isLoading } = useGetTodosQuery({ page, pageSize });
 
   if (isLoading) {
     return (
@@ -15,27 +18,27 @@ export function TodoList() {
     );
   }
 
-  const filtered = todos?.filter((todo) => {
-    if (filter === "active") return !todo.completed;
-    if (filter === "completed") return todo.completed;
-    return true;
-  });
-
-  if (!filtered?.length) {
+  if (!data?.data.length) {
     return (
       <p className="text-center text-muted-foreground p-8">
-        {filter === "all"
-          ? "No todos yet. Add one above!"
-          : `No ${filter} todos.`}
+        No todos yet. Add one above!
       </p>
     );
   }
 
   return (
     <div className="flex flex-col gap-2">
-      {filtered.map((todo) => (
+      {data.data.map((todo) => (
         <TodoItem key={todo.id} todo={todo} />
       ))}
+
+      <Pagination
+        page={data.page}
+        totalPages={data.totalPages}
+        hasNext={data.page < data.totalPages}
+        hasPrev={data.page > 1}
+        onPageChange={setPage}
+      />
     </div>
   );
 }

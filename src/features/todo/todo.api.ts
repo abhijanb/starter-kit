@@ -1,14 +1,30 @@
 import { baseApi } from "@/app/baseApi";
 import type { Todo, CreateTodoInput, UpdateTodoInput } from "./todo.types";
 
+export type PaginatedResponse<T> = {
+  data: T[];
+  total: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+};
+
+export type GetTodosParams = {
+  page?: number;
+  pageSize?: number;
+};
+
 export const todoApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
-    getTodos: builder.query<Todo[], void>({
-      query: () => "/todos",
+    getTodos: builder.query<PaginatedResponse<Todo>, GetTodosParams>({
+      query: ({ page = 1, pageSize = 10 }) => ({
+        url: "/todos",
+        params: { page, pageSize },
+      }),
       providesTags: (result) =>
         result
           ? [
-              ...result.map(({ id }) => ({ type: "Todo" as const, id })),
+              ...result.data.map(({ id }) => ({ type: "Todo" as const, id })),
               { type: "Todo", id: "LIST" },
             ]
           : [{ type: "Todo", id: "LIST" }],
