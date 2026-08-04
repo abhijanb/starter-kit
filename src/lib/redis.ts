@@ -26,3 +26,11 @@ export async function connectRedis(): Promise<void> {
     logger.warn(err, "Could not connect to Redis; continuing without it");
   }
 }
+
+// Disconnect cleanly during shutdown (no-op if never connected)
+export async function closeRedis(): Promise<void> {
+  if (redis.isOpen) {
+    await redis.quit();
+    logger.info("Redis connection closed");
+  }
+}
