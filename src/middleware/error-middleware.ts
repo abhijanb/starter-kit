@@ -1,25 +1,22 @@
-// Centralized error handling middleware
-import createError, { isHttpError, type HttpError } from "http-errors";
-import { StatusCodes } from "http-status-codes";
+// Central error handler (must have 4 args for Express to recognize it)
 import type { NextFunction, Request, Response } from "express";
+import { isHttpError, type HttpError } from "http-errors";
 import { logger } from "../lib/logger.js";
 import { response } from "../lib/response.js";
+import { AppError } from "../utils/app-error.js";
 import { ValidationError } from "../utils/validation.js";
 
-export { createError };
-
-// Handle unknown routes
-export function notFoundHandler(_req: Request, res: Response): void {
-  response.notFound(res);
-}
-
-// Central error handler (must have 4 args for Express to recognize it)
-export function errorHandler(
+export function ErrorMiddleware(
   err: unknown,
   _req: Request,
   res: Response,
   _next: NextFunction,
 ): void {
+  if (err instanceof AppError) {
+    response.fail(res, err.message, err.status, err.details);
+    return;
+  }
+
   if (err instanceof ValidationError) {
     response.badRequest(res, err.message, err.errors);
     return;

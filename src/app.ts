@@ -6,10 +6,13 @@ import { logger } from "./lib/logger.js";
 import { corsMiddleware } from "./middleware/cors.js";
 import { securityHeaders } from "./middleware/security-headers.js";
 import { response } from "./lib/response.js";
-import { errorHandler, notFoundHandler } from "./middleware/error-handler.js";
+import { ErrorMiddleware } from "./middleware/error-middleware.js";
+import { NotFoundMiddleware } from "./middleware/not-found-middleware.js";
 import { apiLimiter } from "./middleware/rate-limit.js";
 import { validate } from "./middleware/validate.js";
 import { todoRouter } from "./modules/todo/todo.routes.js";
+import { asyncHandler } from "./utils/async-handler.js";
+import { AppError } from "./utils/app-error.js";
 import { z } from "zod";
 
 const app = express();
@@ -49,10 +52,18 @@ app.post(
 // Todo module routes
 app.use("/api/todos", todoRouter);
 
+// Example async route with error propagation via asyncHandler
+app.get(
+  "/async-example",
+  asyncHandler(async (_req, _res) => {
+    throw AppError.forbidden("Async error propagated to ErrorMiddleware");
+  }),
+);
+
 // Catch-all for unknown routes
-app.use(notFoundHandler);
+app.use(NotFoundMiddleware);
 
 // Centralized error handling
-app.use(errorHandler);
+app.use(ErrorMiddleware);
 
 export { app };

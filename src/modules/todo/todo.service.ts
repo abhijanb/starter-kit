@@ -1,5 +1,5 @@
 // In-memory todo store and business logic
-import createError from "http-errors";
+import { AppError } from "../../utils/app-error.js";
 import type { CreateTodo, UpdateTodo } from "./todo.schema.js";
 
 export interface Todo {
@@ -26,7 +26,7 @@ export const todoService = {
   get(id: string): Todo {
     const todo = todos.find((t) => t.id === id);
     if (!todo) {
-      throw createError(404, "Todo not found");
+      throw AppError.notFound("Todo not found");
     }
     return todo;
   },

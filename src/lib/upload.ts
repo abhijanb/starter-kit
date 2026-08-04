@@ -2,7 +2,7 @@
 import multer from "multer";
 import fs from "node:fs";
 import path from "node:path";
-import createError from "http-errors";
+import { AppError } from "../utils/app-error.js";
 
 // Where uploaded files are stored
 export const UPLOAD_DIR = path.resolve("uploads");
@@ -42,7 +42,7 @@ export function createUpload(
       cb(null, true);
       return;
     }
-    cb(createError(400, `Unsupported file type: ${file.mimetype}`));
+    cb(AppError.badRequest(`Unsupported file type: ${file.mimetype}`));
   };
 
   return multer({
