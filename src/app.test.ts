@@ -8,7 +8,7 @@ describe("GET /health", () => {
     const res = await request(app).get("/health");
 
     expect(res.status).toBe(200);
-    expect(res.body).toEqual({ status: "ok" });
+    expect(res.body).toEqual({ success: true, data: { status: "ok" } });
   });
 });
 
@@ -17,7 +17,7 @@ describe("POST /echo", () => {
     const res = await request(app).post("/echo").send({ message: "hi" });
 
     expect(res.status).toBe(200);
-    expect(res.body).toEqual({ echoed: "hi" });
+    expect(res.body).toEqual({ success: true, data: { echoed: "hi" } });
   });
 
   it("rejects an invalid body with 400", async () => {
@@ -25,14 +25,17 @@ describe("POST /echo", () => {
 
     expect(res.status).toBe(400);
     expect(res.body).toEqual({
-      error: "Validation failed",
-      details: [
-        {
-          field: "message",
-          message: "Too small: expected string to have >=1 characters",
-          code: "too_small",
-        },
-      ],
+      success: false,
+      error: {
+        message: "Validation failed",
+        details: [
+          {
+            field: "message",
+            message: "Too small: expected string to have >=1 characters",
+            code: "too_small",
+          },
+        ],
+      },
     });
   });
 });
@@ -42,6 +45,9 @@ describe("unknown routes", () => {
     const res = await request(app).get("/nope");
 
     expect(res.status).toBe(404);
-    expect(res.body).toEqual({ error: "Not found" });
+    expect(res.body).toEqual({
+      success: false,
+      error: { message: "Not found" },
+    });
   });
 });
