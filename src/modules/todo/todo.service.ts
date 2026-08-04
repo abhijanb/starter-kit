@@ -1,5 +1,5 @@
 // In-memory todo store and business logic
-import { AppError } from "../../utils/app-error.js";
+import { AppError } from "@/utils/app-error.js";
 import type { CreateTodo, UpdateTodo } from "./todo.schema.js";
 
 export interface Todo {

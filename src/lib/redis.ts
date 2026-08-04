@@ -1,7 +1,7 @@
 // Redis client
 import { createClient, type RedisClientType } from "redis";
-import { config } from "../config/index.js";
-import { logger } from "./logger.js";
+import { config } from "@/config/index.js";
+import { logger } from "@/lib/logger.js";
 
 // Shared Redis client instance
 export const redis: RedisClientType = createClient({

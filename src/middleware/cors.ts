@@ -1,7 +1,7 @@
 // CORS middleware
 import cors from "cors";
 import type { CorsOptions } from "cors";
-import { config } from "../config/index.js";
+import { config } from "@/config/index.js";
 
 // Build CORS options from the allowed origins list
 export function corsOptions(): CorsOptions {

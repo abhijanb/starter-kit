@@ -1,10 +1,10 @@
 // Central error handler (must have 4 args for Express to recognize it)
 import type { NextFunction, Request, Response } from "express";
 import { isHttpError, type HttpError } from "http-errors";
-import { logger } from "../lib/logger.js";
-import { response } from "../lib/response.js";
-import { AppError } from "../utils/app-error.js";
-import { ValidationError } from "../utils/validation.js";
+import { logger } from "@/lib/logger.js";
+import { response } from "@/lib/response.js";
+import { AppError } from "@/utils/app-error.js";
+import { ValidationError } from "@/utils/validation.js";
 
 export function ErrorMiddleware(
   err: unknown,

@@ -1,2 +1,2 @@
 // Application configuration
-export { env as config } from "./env.js";
+export { env as config } from "@/config/env.js";

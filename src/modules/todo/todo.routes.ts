@@ -1,9 +1,9 @@
 // HTTP routes for the todo module
 import { Router } from "express";
-import { response } from "../../lib/response.js";
-import { validate } from "../../middleware/validate.js";
+import { response } from "@/lib/response.js";
+import { validate } from "@/middleware/validate.js";
 import { todoService } from "./todo.service.js";
-import { documentsUpload, mapDocuments } from "../../lib/upload.js";
+import { documentsUpload, mapDocuments } from "@/lib/upload.js";
 import { createTodoSchema, updateTodoSchema } from "./todo.schema.js";
 
 // Express 5 route params can be a string or string[]; normalize to string

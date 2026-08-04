@@ -2,7 +2,7 @@
 import multer from "multer";
 import fs from "node:fs";
 import path from "node:path";
-import { AppError } from "../utils/app-error.js";
+import { AppError } from "@/utils/app-error.js";
 
 // Where uploaded files are stored
 export const UPLOAD_DIR = path.resolve("uploads");

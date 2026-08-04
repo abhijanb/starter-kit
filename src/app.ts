@@ -2,17 +2,17 @@
 import express from "express";
 import compression from "compression";
 import { pinoHttp } from "pino-http";
-import { logger } from "./lib/logger.js";
-import { corsMiddleware } from "./middleware/cors.js";
-import { securityHeaders } from "./middleware/security-headers.js";
-import { response } from "./lib/response.js";
-import { ErrorMiddleware } from "./middleware/error-middleware.js";
-import { NotFoundMiddleware } from "./middleware/not-found-middleware.js";
-import { apiLimiter } from "./middleware/rate-limit.js";
-import { validate } from "./middleware/validate.js";
-import { todoRouter } from "./modules/todo/todo.routes.js";
-import { asyncHandler } from "./utils/async-handler.js";
-import { AppError } from "./utils/app-error.js";
+import { logger } from "@/lib/logger.js";
+import { corsMiddleware } from "@/middleware/cors.js";
+import { securityHeaders } from "@/middleware/security-headers.js";
+import { response } from "@/lib/response.js";
+import { ErrorMiddleware } from "@/middleware/error-middleware.js";
+import { NotFoundMiddleware } from "@/middleware/not-found-middleware.js";
+import { apiLimiter } from "@/middleware/rate-limit.js";
+import { validate } from "@/middleware/validate.js";
+import { todoRouter } from "@/modules/todo/todo.routes.js";
+import { asyncHandler } from "@/utils/async-handler.js";
+import { AppError } from "@/utils/app-error.js";
 import { z } from "zod";
 
 const app = express();

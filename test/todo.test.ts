@@ -1,8 +1,8 @@
 // Tests for the todo module
 import request from "supertest";
 import { beforeAll, describe, expect, it } from "vitest";
-import { app } from "../src/app.js";
-import { todoService } from "../src/modules/todo/todo.service.js";
+import { app } from "@/app.js";
+import { todoService } from "@/modules/todo/todo.service.js";
 
 beforeAll(() => {
   // Start from a clean in-memory store

@@ -1,7 +1,7 @@
 // Rate limiting middleware
 import rateLimit from "express-rate-limit";
-import { response } from "../lib/response.js";
-import { config } from "../config/index.js";
+import { response } from "@/lib/response.js";
+import { config } from "@/config/index.js";
 
 // Limit repeated requests to public APIs
 export const apiLimiter = rateLimit({

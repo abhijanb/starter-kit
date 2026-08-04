@@ -1,7 +1,7 @@
 // Request body validation middleware using Zod
 import type { NextFunction, Request, Response } from "express";
 import type { ZodSchema } from "zod";
-import { ValidationError, formatZodErrors } from "../utils/validation.js";
+import { ValidationError, formatZodErrors } from "@/utils/validation.js";
 
 // Validate the request body against a schema
 export function validate(schema: ZodSchema) {

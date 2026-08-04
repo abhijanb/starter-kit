@@ -7,6 +7,10 @@
     "module": "ESNext",
     // Resolution strategy for imports
     "moduleResolution": "bundler",
+    // Path aliases: import "@/lib/logger.js" instead of relative paths
+    "paths": {
+      "@/*": ["./src/*", "./dist/*"]
+    },
     // Built-in library definitions to include
     "lib": ["ES2022"],
     // Enable all strict type-checking options
@@ -27,5 +31,5 @@
     "types": ["node"]
   },
   // Which files to include in the project
-  "include": ["src"]
+  "include": ["src", "test"]
 }
