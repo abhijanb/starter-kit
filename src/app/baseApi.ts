@@ -6,5 +6,6 @@ export const baseApi = createApi({
     baseQuery: fetchBaseQuery({
         baseUrl: env.apiBaseUrl,
     }),
+    tagTypes: ["Todo"],
     endpoints: () => ({}),
 })
