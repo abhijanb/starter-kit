@@ -4,6 +4,7 @@ import { pinoHttp } from "pino-http";
 import { logger } from "./lib/logger.js";
 import { response } from "./lib/response.js";
 import { errorHandler, notFoundHandler } from "./middleware/error-handler.js";
+import { apiLimiter } from "./middleware/rate-limit.js";
 import { validate } from "./middleware/validate.js";
 import { todoRouter } from "./modules/todo/todo.routes.js";
 import { z } from "zod";
@@ -15,6 +16,9 @@ app.use(pinoHttp({ logger }));
 
 // Parse JSON request bodies
 app.use(express.json());
+
+// Limit repeated requests across the API
+app.use("/api", apiLimiter);
 
 // Health check endpoint
 app.get("/health", (_req, res) => {

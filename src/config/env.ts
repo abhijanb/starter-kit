@@ -13,4 +13,6 @@ export const env = {
   nodeEnv: process.env.NODE_ENV ?? "development",
   // Redis connection URL
   redisUrl: process.env.REDIS_URL ?? "redis://localhost:6379",
+  // Max requests per rate-limit window
+  rateLimitMax: Number(process.env.RATE_LIMIT_MAX ?? 100),
 };
