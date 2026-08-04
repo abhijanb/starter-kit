@@ -24,7 +24,16 @@ describe("POST /echo", () => {
     const res = await request(app).post("/echo").send({ message: "" });
 
     expect(res.status).toBe(400);
-    expect(res.body).toMatchObject({ error: "Invalid request body" });
+    expect(res.body).toEqual({
+      error: "Validation failed",
+      details: [
+        {
+          field: "message",
+          message: "Too small: expected string to have >=1 characters",
+          code: "too_small",
+        },
+      ],
+    });
   });
 });
 

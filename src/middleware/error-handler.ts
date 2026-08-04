@@ -3,6 +3,7 @@ import createError, { isHttpError, type HttpError } from "http-errors";
 import { StatusCodes } from "http-status-codes";
 import type { NextFunction, Request, Response } from "express";
 import { logger } from "../logger.js";
+import { ValidationError } from "../utils/validation.js";
 
 export { createError };
 
@@ -18,10 +19,18 @@ export function errorHandler(
   res: Response,
   _next: NextFunction,
 ): void {
+  if (err instanceof ValidationError) {
+    res.status(err.status).json({
+      error: err.message,
+      details: err.errors,
+    });
+    return;
+  }
+
   if (isHttpError(err)) {
     const body: Record<string, unknown> = { error: err.message };
 
-    // Attach validation details (e.g. Zod issues) when present
+    // Attach validation details when present
     const details = (err as HttpError & { errors?: unknown }).errors;
     if (err.expose && details) {
       body.details = details;
