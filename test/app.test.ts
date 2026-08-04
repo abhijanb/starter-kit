@@ -1,7 +1,7 @@
 // Tests for the application routes
 import request from "supertest";
 import { describe, expect, it } from "vitest";
-import { app } from "./app.js";
+import { app } from "../src/app.js";
 
 describe("GET /health", () => {
   it("returns ok status", async () => {
