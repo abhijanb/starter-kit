@@ -1,6 +1,6 @@
-import { TodoForm } from "./components/TodoForm";
-import { TodoList } from "./components/TodoList";
-import { TodoFilters } from "./components/TodoFilters";
+import { TodoForm } from "../components/TodoForm";
+import { TodoList } from "../components/TodoList";
+import { TodoFilters } from "../components/TodoFilters";
 import { useKeyboardNavigation } from "@/shared/hooks";
 import { scrollToTop } from "@/shared/utils";
 

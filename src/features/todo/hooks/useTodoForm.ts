@@ -1,6 +1,6 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { todoSchema, type TodoFormData } from "../todo.schema";
+import { todoSchema, type TodoFormData } from "../schemas/todo.schema";
 import { useAddTodoMutation } from "../todo.api";
 import { toast } from "sonner";
 

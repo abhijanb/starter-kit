@@ -1,5 +1,5 @@
 import { baseApi } from "@/app/baseApi";
-import type { Todo, CreateTodoInput, UpdateTodoInput } from "./todo.types";
+import type { Todo, CreateTodoInput, UpdateTodoInput } from "./types/todo.types";
 
 export type PaginatedResponse<T> = {
   data: T[];

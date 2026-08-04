@@ -1,6 +1,6 @@
 import type { RouteObject } from "react-router-dom";
-import { todoRoutes } from "@/features/todo/routes";
-import { NotFound } from "@/components/NotFound";
+import { NotFound } from "@/shared/components/NotFound";
+import { todoRoutes } from "./features/todo";
 
 export const routes: RouteObject[] = [
   ...todoRoutes,

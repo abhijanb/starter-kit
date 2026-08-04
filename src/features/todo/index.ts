@@ -1,12 +1,12 @@
-export { default as TodoPage } from "./todo.page";
+export { default as TodoPage } from "./pages/todo.page";
 export { TodoForm } from "./components/TodoForm";
 export { TodoList } from "./components/TodoList";
 export { TodoItem } from "./components/TodoItem";
 export { TodoFilters } from "./components/TodoFilters";
 export { todoApi, useGetTodosQuery, useAddTodoMutation, useUpdateTodoMutation, useDeleteTodoMutation } from "./todo.api";
 export { todoReducer, setFilter, setEditingId } from "./todo.slice";
-export { todoSchema, type TodoFormData } from "./todo.schema";
+export { todoSchema, type TodoFormData } from "./schemas/todo.schema";
 export { todoRoutes } from "./todo.routes";
 export { useTodoItem, useTodoForm } from "./hooks";
-export type { Todo, CreateTodoInput, UpdateTodoInput } from "./todo.types";
+export type { Todo, CreateTodoInput, UpdateTodoInput } from "./types/todo.types";
 export type { PaginatedResponse, GetTodosParams } from "./todo.api";

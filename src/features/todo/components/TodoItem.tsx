@@ -1,5 +1,5 @@
 import { Check, Trash2, Pencil } from "lucide-react";
-import type { Todo } from "../todo.types";
+import type { Todo } from "../types/todo.types";
 import { useTodoItem } from "../hooks";
 
 interface TodoItemProps {

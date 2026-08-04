@@ -2,7 +2,7 @@ import { useState, useCallback } from "react";
 import { useUpdateTodoMutation, useDeleteTodoMutation } from "../todo.api";
 import { useAppDispatch, useAppSelector } from "@/app/hooks";
 import { setEditingId } from "../todo.slice";
-import type { Todo } from "../todo.types";
+import type { Todo } from "../types/todo.types";
 import { toast } from "sonner";
 
 export function useTodoItem(todo: Todo) {
