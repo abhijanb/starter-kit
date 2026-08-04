@@ -11,4 +11,6 @@ export const env = {
   port: Number(process.env.PORT ?? 3000),
   // Current runtime environment
   nodeEnv: process.env.NODE_ENV ?? "development",
+  // Redis connection URL
+  redisUrl: process.env.REDIS_URL ?? "redis://localhost:6379",
 };
