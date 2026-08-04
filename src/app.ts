@@ -1,7 +1,7 @@
 // Application setup, exported for testing
 import express from "express";
 import { pinoHttp } from "pino-http";
-import { logger } from "./logger.js";
+import { logger } from "./lib/logger.js";
 import { errorHandler, notFoundHandler } from "./middleware/error-handler.js";
 import { validate } from "./middleware/validate.js";
 import { z } from "zod";

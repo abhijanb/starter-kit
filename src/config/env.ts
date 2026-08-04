@@ -6,7 +6,7 @@ try {
 }
 
 // Typed access to environment variables with sensible defaults
-export const config = {
+export const env = {
   // Port the server listens on
   port: Number(process.env.PORT ?? 3000),
   // Current runtime environment

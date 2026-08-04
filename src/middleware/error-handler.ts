@@ -2,7 +2,7 @@
 import createError, { isHttpError, type HttpError } from "http-errors";
 import { StatusCodes } from "http-status-codes";
 import type { NextFunction, Request, Response } from "express";
-import { logger } from "../logger.js";
+import { logger } from "../lib/logger.js";
 import { ValidationError } from "../utils/validation.js";
 
 export { createError };
