@@ -3,6 +3,7 @@ import { Router } from "express";
 import { response } from "../../lib/response.js";
 import { validate } from "../../middleware/validate.js";
 import { todoService } from "./todo.service.js";
+import { documentsUpload, mapDocuments } from "../../lib/upload.js";
 import { createTodoSchema, updateTodoSchema } from "./todo.schema.js";
 
 // Express 5 route params can be a string or string[]; normalize to string
@@ -24,6 +25,13 @@ todoRouter.get("/:id", (req, res) => {
 // Create a todo
 todoRouter.post("/", validate(createTodoSchema), (req, res) => {
   response.created(res, todoService.create(req.body));
+});
+
+// Upload documents for a todo (multipart/form-data)
+todoRouter.post("/:id/documents", documentsUpload, (req, res) => {
+  const files = (req as typeof req & { files?: Express.Multer.File[] }).files;
+  const documents = mapDocuments(files);
+  response.ok(res, { documents });
 });
 
 // Update a todo
