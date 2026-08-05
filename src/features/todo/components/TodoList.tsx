@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useGetTodosQuery } from "../todo.api";
+import { useGetTodosQuery } from "../api";
 import { TodoItem } from "./TodoItem";
 import { Pagination } from "@/shared/components";
 import { Loader2 } from "lucide-react";
