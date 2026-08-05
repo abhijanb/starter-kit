@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { env } from './env';
+import { env } from '@/config/env';
 
 describe('env', () => {
   // Should load environment variables correctly

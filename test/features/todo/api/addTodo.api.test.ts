@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { addTodoEndpoint } from './addTodo.api';
+import { addTodoEndpoint } from '@/features/todo/api/addTodo.api';
 
 /**
  * Tests for the addTodo RTK Query endpoint configuration.

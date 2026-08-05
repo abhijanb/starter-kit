@@ -2,8 +2,8 @@ import { describe, it, expect } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { configureStore } from '@reduxjs/toolkit';
-import { TodoFilters } from './TodoFilters';
-import { todoReducer } from '../todo.slice';
+import { TodoFilters } from '@/features/todo/components/TodoFilters';
+import { todoReducer } from '@/features/todo/todo.slice';
 
 // Helper to create a test Redux store with initial state
 const createTestStore = (initialState = {}) => configureStore({
