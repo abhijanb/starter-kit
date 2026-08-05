@@ -23,3 +23,13 @@ export function useLocalStorage<T>(
 
   return [storedValue, setStoredValue];
 }
+
+/**
+ * Usage:
+ *
+ * const [theme, setTheme] = useLocalStorage("theme", "light");
+ * const [user, setUser] = useLocalStorage<User | null>("user", null);
+ *
+ * setTheme("dark");
+ * setUser(null); // clear
+ */

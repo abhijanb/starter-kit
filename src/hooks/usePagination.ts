@@ -41,3 +41,20 @@ export function usePagination({
     hasPrev: safePage > 1,
   };
 }
+
+/**
+ * Usage:
+ *
+ * const pagination = usePagination({ totalItems: 100 });
+ * // pagination.page, pagination.totalPages, pagination.hasNext, etc.
+ *
+ * const items = data.slice(pagination.startIndex, pagination.endIndex);
+ *
+ * <Pagination
+ *   page={pagination.page}
+ *   totalPages={pagination.totalPages}
+ *   hasNext={pagination.hasNext}
+ *   hasPrev={pagination.hasPrev}
+ *   onPageChange={pagination.setPage}
+ * />
+ */

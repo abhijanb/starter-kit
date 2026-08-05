@@ -27,3 +27,13 @@ export function useTheme() {
 
   return { theme, setTheme } as const;
 }
+
+/**
+ * Usage:
+ *
+ * const { theme, setTheme } = useTheme();
+ *
+ * setTheme("dark");
+ * setTheme("light");
+ * setTheme("system");
+ */

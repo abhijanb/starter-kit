@@ -10,3 +10,14 @@ export function useDebounce<T>(value: T, delay: number): T {
 
   return debouncedValue;
 }
+
+/**
+ * Usage:
+ *
+ * const [search, setSearch] = useState("");
+ * const debouncedSearch = useDebounce(search, 500);
+ *
+ * useEffect(() => {
+ *   // API call with debouncedSearch
+ * }, [debouncedSearch]);
+ */

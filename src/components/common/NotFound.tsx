@@ -19,3 +19,9 @@ export function NotFound() {
     </div>
   );
 }
+
+/**
+ * Usage:
+ *
+ * <Route path="*" element={<NotFound />} />
+ */

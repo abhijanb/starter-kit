@@ -42,3 +42,18 @@ export function useKeyboardNavigation({
     return () => target.removeEventListener("keydown", handleKeyDown as EventListener);
   }, [keys, handler, preventDefault, enabled, element]);
 }
+
+/**
+ * Usage:
+ *
+ * useKeyboardNavigation({
+ *   keys: "ctrl+k",
+ *   handler: () => openSearch(),
+ * });
+ *
+ * useKeyboardNavigation({
+ *   keys: "Escape",
+ *   handler: () => closeModal(),
+ *   enabled: isModalOpen,
+ * });
+ */

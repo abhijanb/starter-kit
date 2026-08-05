@@ -19,3 +19,9 @@ export function Unauthorized() {
     </div>
   );
 }
+
+/**
+ * Usage:
+ *
+ * <Route path="/403" element={<Unauthorized />} />
+ */

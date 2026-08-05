@@ -19,3 +19,9 @@ export function ServerError() {
     </div>
   );
 }
+
+/**
+ * Usage:
+ *
+ * <Route path="/500" element={<ServerError />} />
+ */

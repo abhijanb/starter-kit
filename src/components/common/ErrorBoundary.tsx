@@ -47,3 +47,17 @@ export class ErrorBoundary extends Component<Props, State> {
     return this.props.children;
   }
 }
+
+/**
+ * Usage:
+ *
+ * 1. Wrap components to catch rendering errors:
+ *    <ErrorBoundary>
+ *      <MyComponent />
+ *    </ErrorBoundary>
+ *
+ * 2. With custom fallback UI:
+ *    <ErrorBoundary fallback={<CustomError />}>
+ *      <MyComponent />
+ *    </ErrorBoundary>
+ */

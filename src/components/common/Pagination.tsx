@@ -42,3 +42,17 @@ export function Pagination({
     </div>
   );
 }
+
+/**
+ * Usage:
+ *
+ * const { page, totalPages, hasNext, hasPrev, nextPage, prevPage } = usePagination({ totalItems: 100 });
+ *
+ * <Pagination
+ *   page={page}
+ *   totalPages={totalPages}
+ *   hasNext={hasNext}
+ *   hasPrev={hasPrev}
+ *   onPageChange={(p) => /* use setPage from usePagination *\/}
+ * />
+ */

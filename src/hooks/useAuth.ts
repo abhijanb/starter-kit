@@ -25,3 +25,14 @@ export function useAuth() {
     logout,
   };
 }
+
+/**
+ * Usage:
+ *
+ * const { user, isAuthenticated, login, logout } = useAuth();
+ *
+ * if (!isAuthenticated) return <Login />;
+ *
+ * login({ id: 1, name: "John" }, "jwt-token");
+ * logout();
+ */
