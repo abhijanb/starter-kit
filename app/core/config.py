@@ -28,6 +28,9 @@ class Settings(BaseSettings):
     # Database
     DATABASE_URL: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/starterkit"
 
+    # Redis
+    REDIS_URL: str = "redis://localhost:6379/0"
+
 
 @lru_cache
 def get_settings() -> Settings:

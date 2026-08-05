@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import get_settings
+from app.core.redis import close_redis
 
 
 @asynccontextmanager
@@ -11,6 +12,7 @@ async def lifespan(app: FastAPI):
     settings = get_settings()
     print(f"Starting {settings.APP_NAME} v{settings.APP_VERSION}")
     yield
+    await close_redis()
     print("Shutting down...")
 
 
