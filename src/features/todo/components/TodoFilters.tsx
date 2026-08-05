@@ -1,6 +1,6 @@
-import { useAppDispatch, useAppSelector } from "@/app/hooks";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { setFilter } from "../todo.slice";
-import { cn } from "@/shared/utils/cn";
+import { cn } from "@/utils/cn";
 
 const filters = ["all", "active", "completed"] as const;
 

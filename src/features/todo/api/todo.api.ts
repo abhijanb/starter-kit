@@ -1,4 +1,4 @@
-import { baseApi } from "@/app/baseApi";
+import { baseApi } from "@/store/baseApi";
 import { getTodosEndpoint, type PaginatedResponse, type GetTodosParams } from "./getTodo.api";
 import { addTodoEndpoint } from "./addTodo.api";
 import { updateTodoEndpoint } from "./updateTodo.api";

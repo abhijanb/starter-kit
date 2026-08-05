@@ -1,4 +1,4 @@
-import { useAppDispatch, useAppSelector } from "@/app/hooks";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { setUser, clearUser } from "@/features/auth/auth.slice";
 import type { User } from "@/features/auth/auth.types";
 

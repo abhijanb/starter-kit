@@ -1,6 +1,6 @@
 import { useState, useCallback } from "react";
 import { useUpdateTodoMutation, useDeleteTodoMutation } from "../api";
-import { useAppDispatch, useAppSelector } from "@/app/hooks";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { setEditingId } from "../todo.slice";
 import type { Todo } from "../types/todo.types";
 import { toast } from "sonner";

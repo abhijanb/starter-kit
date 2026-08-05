@@ -1,6 +1,6 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import type { BaseQueryApi, FetchArgs } from "@reduxjs/toolkit/query";
-import { env } from "./env";
+import { env } from "@/config/env";
 
 const baseQuery = fetchBaseQuery({
   baseUrl: env.apiBaseUrl,

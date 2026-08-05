@@ -1,8 +1,8 @@
 import { TodoForm } from "../components/TodoForm";
 import { TodoList } from "../components/TodoList";
 import { TodoFilters } from "../components/TodoFilters";
-import { useKeyboardNavigation } from "@/shared/hooks";
-import { scrollToTop } from "@/shared/utils";
+import { useKeyboardNavigation } from "@/hooks";
+import { scrollToTop } from "@/utils/navigate/scroll";
 
 export default function TodoPage() {
   useKeyboardNavigation({

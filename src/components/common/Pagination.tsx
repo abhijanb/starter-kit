@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { cn } from "@/shared/utils/cn";
+import { cn } from "@/utils/cn";
 
 interface PaginationProps {
   page: number;

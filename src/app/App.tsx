@@ -1,6 +1,6 @@
 import { BrowserRouter, useRoutes } from "react-router-dom";
-import { AppProvider } from "./app/appProvider";
-import { routes } from "./routes";
+import { AppProvider } from "./providers/appProvider";
+import { routes } from "./router/routes";
 
 function AppRoutes() {
   const element = useRoutes(routes);
