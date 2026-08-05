@@ -3,28 +3,31 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.core.config import get_settings
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Startup
-    print("Starting up...")
+    settings = get_settings()
+    print(f"Starting {settings.APP_NAME} v{settings.APP_VERSION}")
     yield
-    # Shutdown
     print("Shutting down...")
 
 
 def create_app() -> FastAPI:
+    settings = get_settings()
+
     app = FastAPI(
-        title="Starter Kit API",
+        title=settings.APP_NAME,
         description="A FastAPI starter kit with proper project structure",
-        version="0.1.0",
+        version=settings.APP_VERSION,
         lifespan=lifespan,
     )
 
     # CORS middleware
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=["*"],
+        allow_origins=settings.CORS_ORIGINS,
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],
